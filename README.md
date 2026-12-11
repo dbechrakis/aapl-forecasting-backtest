@@ -163,16 +163,16 @@ flowchart LR
 4. Commits the result to [`outputs/live/forecast_log.csv`](outputs/live/) and [`track_record.csv`](outputs/live/).
 
 <!-- live-track-record:start -->
-Live GARCH-conformal forecasts issued since 2026-10-08: 34 origins, 176 intervals scored so far (latest outcome 2026-12-09). Updated automatically after each US close.
+Live GARCH-conformal forecasts issued since 2026-10-08: 34 origins, 180 intervals scored so far (latest outcome 2026-12-10). Updated automatically after each US close.
 
 | Horizon | Level | Scored | Live coverage (95% interval) | Backtest coverage |
 |---:|---:|---:|---|---:|
 | 1d | 80% | 34 | 79.4% (63% to 90%) | 80.3% |
 | 1d | 95% | 34 | 97.1% (85% to 99%) | 94.6% |
-| 5d | 80% | 32 | 93.8% (80% to 98%) | 79.5% |
-| 5d | 95% | 32 | 100.0% (89% to 100%) | 94.7% |
-| 21d | 80% | 22 | 100.0% (85% to 100%) | 78.9% |
-| 21d | 95% | 22 | 100.0% (85% to 100%) | 94.7% |
+| 5d | 80% | 33 | 93.9% (80% to 98%) | 79.5% |
+| 5d | 95% | 33 | 100.0% (90% to 100%) | 94.7% |
+| 21d | 80% | 23 | 100.0% (86% to 100%) | 78.9% |
+| 21d | 95% | 23 | 100.0% (86% to 100%) | 94.7% |
 
 Overlapping multi-day intervals are not independent, so the 5- and 21-day intervals are optimistic. A live coverage far outside its interval is a reason to look, not proof of a miscalibrated method.
 <!-- live-track-record:end -->
