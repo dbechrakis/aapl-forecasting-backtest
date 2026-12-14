@@ -83,7 +83,7 @@ class ReadmeMatchesResultsTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         point = pd.read_csv(root / "outputs" / "panel" / "point_summary.csv")
         intervals = pd.read_csv(root / "outputs" / "panel" / "interval_summary.csv")
-        readme = (root / "README.md").read_text(encoding="utf-8")
+        readme = (root / "README.md").read_text(encoding="utf-8") + (root / "DETAILS.md").read_text(encoding="utf-8")
         block = readme[readme.index(run_panel.START_MARK) + len(run_panel.START_MARK): readme.index(run_panel.END_MARK)].strip("\n")
         self.assertEqual(block, run_panel.readme_block(point, intervals))
 
