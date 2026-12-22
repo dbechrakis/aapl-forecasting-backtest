@@ -2,7 +2,7 @@
 
 [![Evidence checks](https://github.com/dbechrakis/aapl-forecasting-backtest/actions/workflows/evidence.yml/badge.svg)](https://github.com/dbechrakis/aapl-forecasting-backtest/actions/workflows/evidence.yml)
 
-**Can a model beat the random walk on a stock? No. Can it forecast how big the next move will be? Yes.** A leakage-tested backtest over 2,705 trading days, confirmed on 20 large US stocks, with live forecasts issued and scored after every US close.
+**Can a model beat the random walk on a stock? No. Can it forecast how big the next move will be? Yes.** A leakage-tested backtest over 2,705 trading days, confirmed on 20 large US stocks, with live forecasts issued before the next US open and scored as they mature.
 
 [Results](#results) · [Live track record](#live-track-record) · [Full write-up](DETAILS.md) · [Validation](VALIDATION.md)
 

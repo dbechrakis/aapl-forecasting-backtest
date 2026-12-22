@@ -25,6 +25,8 @@ class TrackRecordTests(unittest.TestCase):
         block = rtr.render(summary, log, backtest)
         self.assertIn("| 1d | 80% | 10 | 90.0% (60% to 98%) | 80.3% |", block)
         self.assertIn("2 origins, 1 intervals scored", block)
+        self.assertNotIn("no forecast", block)
+        self.assertIn("16 sessions in that time have no forecast", rtr.render(summary, log, backtest, 16))
 
     def test_update_needs_the_markers_and_is_idempotent(self):
         with tempfile.TemporaryDirectory() as tmp:

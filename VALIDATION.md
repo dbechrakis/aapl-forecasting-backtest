@@ -78,3 +78,11 @@ The live forecast uses GARCH-conformal at both levels, although plain GARCH has 
 - **The interval-score ranking is only partly the AAPL one.** GARCH conformal is lowest at 80% for 1 and 5 days and plain GARCH at 21 days, and plain GARCH is lowest at 95% for every horizon.
 
 The README states these with the tables, generated from `outputs/panel/` and checked by a test. The AAPL findings are supported. The one difference is in the interval-score ranking, reported as it came out. Nothing was retuned.
+
+## Missed live forecasts, and a wider window to issue them — 2026-12-22
+
+- **What was wrong.** From 2026-10-08 to 2026-12-21, 16 of 52 sessions got no live forecast, 11 of them in December. The run was scheduled for 23:17 UTC, GitHub started it hours late, and the script refused to issue once it was past midnight in New York. The workflow stayed green and the README did not say it.
+- **The change.** A forecast may now be issued until the next session opens at 09:30 New York. It uses closing prices only, so no later price exists for it to read. `issued_at_utc` records the real time of every forecast. Two more scheduled runs share the window.
+- **Made visible.** Missed sessions are listed in `outputs/live/missed_sessions.csv` and counted in the README. The run fails when the latest close was missed, after the scores are committed.
+- **What did not change.** The method, the past forecasts and their scores. The 16 sessions are not filled in.
+- **Also fixed.** Coverage was rounded to four decimals before it was shown, so 28 of 29 read 96.5% and not 96.6%.

@@ -9,6 +9,7 @@ later dividend re-adjustment of the price history cannot move past scores.
 """
 
 import argparse
+import os
 import tempfile
 from datetime import UTC, datetime
 from pathlib import Path
@@ -25,6 +26,7 @@ from aapl_forecast.intervals import LEVELS, conformal_bounds
 ROOT = Path(__file__).resolve().parents[1]
 LOG = ROOT / "outputs" / "live" / "forecast_log.csv"
 SUMMARY = ROOT / "outputs" / "live" / "track_record.csv"
+MISSED = ROOT / "outputs" / "live" / "missed_sessions.csv"
 METHOD = "garch_conformal"  # best interval score and balanced regime coverage in the backtest
 BACKTEST_START = "2016-01-01"  # same refit schedule as the backtest, so live = backtest method
 COLUMNS = [
@@ -81,8 +83,21 @@ def score(log: pd.DataFrame, prices: pd.DataFrame) -> pd.DataFrame:
 
 
 def issuable(origin: pd.Timestamp, now: datetime) -> bool:
-    """Issue only on the origin's own evening: later, the next session's prices are known."""
-    return pd.Timestamp(now).tz_convert(MARKET_TZ).date() == origin.date()
+    """Issue until the next session opens at 09:30 New York: from then on, prices after the origin are known.
+
+    The next session is taken as the next weekday. Before a market holiday this closes the window early, never late.
+    """
+    next_open = (origin.normalize() + pd.offsets.BDay(1)).replace(hour=9, minute=30).tz_localize(MARKET_TZ)
+    return pd.Timestamp(now) < next_open
+
+
+def missed_sessions(log: pd.DataFrame, prices: pd.DataFrame, now: datetime) -> list[str]:
+    """Settled sessions since the first live forecast that have no forecast and can no longer get one."""
+    issued = set(log["origin"])
+    if not issued:
+        return []
+    sessions = prices.index[prices.index >= pd.Timestamp(min(issued))]
+    return [d.date().isoformat() for d in sessions if d.date().isoformat() not in issued and not issuable(d, now)]
 
 
 def track_record(log: pd.DataFrame) -> pd.DataFrame:
@@ -94,6 +109,14 @@ def track_record(log: pd.DataFrame) -> pd.DataFrame:
         .agg(scored="size", coverage="mean")
         .reset_index()
     )
+
+
+def report_missed(missed: list[str], origin: str) -> None:
+    """Tell the workflow when the latest close was missed, so the run fails after the scores are committed."""
+    print(f"{len(missed)} sessions without a forecast since the start")
+    if origin in missed and os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+            out.write(f"missed={origin}\n")
 
 
 def main() -> None:
@@ -114,7 +137,7 @@ def main() -> None:
     if origin in set(log["origin"]):
         print(f"Forecasts for {origin} already issued; scoring only")
     elif not args.prices and not issuable(prices.index[-1], now):
-        print(f"Latest settled close is {origin}, not today in New York; scoring only")
+        print(f"The session after {origin} has opened; scoring only")
     else:
         issued = issue(prices, datetime.now(UTC).isoformat(timespec="seconds"))
         log = pd.concat([log, issued], ignore_index=True) if len(log) else issued.reindex(columns=COLUMNS)
@@ -123,7 +146,11 @@ def main() -> None:
     LOG.parent.mkdir(parents=True, exist_ok=True)
     log.to_csv(LOG, index=False, float_format="%.6f")
     summary = track_record(log)
-    summary.to_csv(SUMMARY, index=False, float_format="%.4f")
+    summary.to_csv(SUMMARY, index=False, float_format="%.6f")
+    if not args.prices:
+        missed = missed_sessions(log, prices, now)
+        pd.DataFrame({"session": missed}).to_csv(MISSED, index=False)
+        report_missed(missed, origin)
     latest = log[log["origin"] == origin][["horizon", "level", "lower_price", "upper_price"]]
     print(f"AAPL close {prices['Close'].iloc[-1]:.2f} on {origin}")
     print(latest.to_string(index=False))
