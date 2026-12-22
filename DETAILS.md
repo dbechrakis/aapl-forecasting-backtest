@@ -157,12 +157,15 @@ flowchart LR
 
 ## Live forecasting in production
 
-[`live-forecast.yml`](.github/workflows/live-forecast.yml) runs after every US close:
+[`live-forecast.yml`](.github/workflows/live-forecast.yml) runs three times between each US close and the next open, because GitHub often starts scheduled runs hours late. The first run that arrives issues the forecast, and the others only score:
 
 1. Downloads a fresh snapshot.
 2. Issues 1-, 5- and 21-day GARCH-conformal intervals at 80% and 95%.
 3. Scores every earlier forecast whose horizon has passed.
 4. Commits the result to [`outputs/live/forecast_log.csv`](outputs/live/) and [`track_record.csv`](outputs/live/).
+5. Lists every session that got no forecast in `outputs/live/missed_sessions.csv`, and fails if the latest close was missed.
+
+A forecast is only issued before the next session opens at 09:30 New York. After that, a price past the origin is known, so the session stays missed.
 
 The live track record is kept up to date in the [README](README.md#live-track-record).
 
