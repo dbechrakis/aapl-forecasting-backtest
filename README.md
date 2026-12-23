@@ -30,7 +30,7 @@
 ## Live track record
 
 <!-- live-track-record:start -->
-Live GARCH-conformal forecasts issued since 2026-10-08: 36 origins, 196 intervals scored so far (latest outcome 2026-12-21). Updated automatically after each US close.
+Live GARCH-conformal forecasts issued since 2026-10-08: 36 origins, 196 intervals scored so far (latest outcome 2026-12-21). Updated automatically before the next US open. 16 sessions in that time have no forecast, because the scheduled run came too late. They are not filled in afterwards.
 
 | Horizon | Level | Scored | Live coverage (95% interval) | Backtest coverage |
 |---:|---:|---:|---|---:|
@@ -38,7 +38,7 @@ Live GARCH-conformal forecasts issued since 2026-10-08: 36 origins, 196 interval
 | 1d | 95% | 35 | 97.1% (85% to 99%) | 94.6% |
 | 5d | 80% | 34 | 94.1% (81% to 98%) | 79.5% |
 | 5d | 95% | 34 | 100.0% (90% to 100%) | 94.7% |
-| 21d | 80% | 29 | 96.5% (83% to 99%) | 78.9% |
+| 21d | 80% | 29 | 96.6% (83% to 99%) | 78.9% |
 | 21d | 95% | 29 | 100.0% (88% to 100%) | 94.7% |
 
 Overlapping multi-day intervals are not independent, so the 5- and 21-day intervals are optimistic. A live coverage far outside its interval is a reason to look, not proof of a miscalibrated method.
