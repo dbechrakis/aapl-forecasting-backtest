@@ -86,3 +86,8 @@ The README states these with the tables, generated from `outputs/panel/` and che
 - **Made visible.** Missed sessions are listed in `outputs/live/missed_sessions.csv` and counted in the README. The run fails when the latest close was missed, after the scores are committed.
 - **What did not change.** The method, the past forecasts and their scores. The 16 sessions are not filled in.
 - **Also fixed.** Coverage was rounded to four decimals before it was shown, so 28 of 29 read 96.5% and not 96.6%.
+
+## The M4 study joined this repository (2026-12-23)
+
+- The N-BEATS study was a separate repository, `m4-nbeats-forecasting`. It moved to `m4/` with its commits and dates. No result, model or setting changed, and its evidence check and tests run here in their own job.
+- On the same day the author names in the history were cleaned. Commit ids changed. Files and dates of every commit did not.

@@ -1,6 +1,6 @@
 # N-BEATS on M4: Global Deep Learning Forecasting in PyTorch
 
-[![Tests](https://github.com/dbechrakis/m4-nbeats-forecasting/actions/workflows/ci.yml/badge.svg)](https://github.com/dbechrakis/m4-nbeats-forecasting/actions/workflows/ci.yml)
+The second study of this repository. [Back to the overview](../README.md)
 
 **When does deep learning actually beat classic forecasting?** A from-scratch PyTorch implementation of N-BEATS (Oreshkin et al., ICLR 2020), trained as one global model per frequency on 53,000 series of the M4 competition and scored with the official metric against all eight M4 statistical benchmarks.
 
@@ -18,7 +18,7 @@ OWA is the official M4 score. Lower is better, and below 1 beats the Naive2 base
 - **Hourly:** one network learns daily cycles shared across hundreds of series and cuts sMAPE from 13.9 to 9.2.
 - **Weekly:** the gain holds on only 359 series. Against Theta alone it looked like 20%, which is why the full benchmark set matters.
 - **Monthly:** the largest set, and a small but certain gain. The ensemble has the lower error on 55% of the series, so on a single series it is close to a coin toss.
-- **Daily:** deep learning loses. Many daily series move close to a random walk, and 37% of them are financial. The same lesson as my [AAPL backtest](https://github.com/dbechrakis/aapl-forecasting-backtest): when the future is near unpredictable, a flexible model has nothing to learn.
+- **Daily:** deep learning loses. Many daily series move close to a random walk, and 37% of them are financial. The same lesson as my [AAPL backtest](../README.md#1-stock-prices): when the future is near unpredictable, a flexible model has nothing to learn.
 
 ![Hourly forecasts at the 25th, 50th and 75th percentile of N-BEATS error](outputs/hourly/example_forecasts.png)
 
