@@ -2,7 +2,7 @@
 
 # AAPL Forecasting: Rolling-Origin Backtest and Live Interval Forecasts
 
-[![Evidence checks](https://github.com/dbechrakis/aapl-forecasting-backtest/actions/workflows/evidence.yml/badge.svg)](https://github.com/dbechrakis/aapl-forecasting-backtest/actions/workflows/evidence.yml)
+[![Evidence checks](https://github.com/dbechrakis/forecasting-studies/actions/workflows/evidence.yml/badge.svg)](https://github.com/dbechrakis/forecasting-studies/actions/workflows/evidence.yml)
 
 **Result:** Across 2,705 daily origins, no model significantly beats the random walk on returns. GARCH-conformal intervals have the best interval score at 80%, and plain GARCH at 95%.
 

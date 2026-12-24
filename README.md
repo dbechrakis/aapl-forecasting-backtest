@@ -1,6 +1,6 @@
 # Forecasting: What Can Be Predicted, and What Cannot
 
-[![Evidence checks](https://github.com/dbechrakis/aapl-forecasting-backtest/actions/workflows/evidence.yml/badge.svg)](https://github.com/dbechrakis/aapl-forecasting-backtest/actions/workflows/evidence.yml)
+[![Evidence checks](https://github.com/dbechrakis/forecasting-studies/actions/workflows/evidence.yml/badge.svg)](https://github.com/dbechrakis/forecasting-studies/actions/workflows/evidence.yml)
 
 **When is a complex model worth it?** Two studies, one answer: it pays where the past repeats itself, and it loses where it does not.
 
